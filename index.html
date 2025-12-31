@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- ✅ VERY IMPORTANT FOR MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cute Cat Surprise 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffeaf2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Baloo 2', cursive;
+}
+
+/* ✅ MOBILE-FRIENDLY CARD */
+.card {
+  position: relative;
+  background: white;
+  width: 92vw;
+  max-width: 420px;
+  min-height: 72vh;
+  padding: 28px 22px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 16px 35px rgba(255,105,180,0.25);
+  border: 3px solid transparent;
+  background-image:
+    linear-gradient(white, white),
+    linear-gradient(135deg, #ff9acb, #ffd6e8);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  overflow: hidden;
+}
+
+/* Image */
+img {
+  width: 78%;
+  max-width: 300px;
+  margin-top: 14px;
+  animation: pop 0.4s ease;
+}
+
+/* Click hint */
+.click-hint {
+  font-size: 16px;
+  color: #ff4fa3;
+  margin-top: 10px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Text */
+.text {
+  font-size: 21px;
+  margin: 20px 0;
+  line-height: 1.4;
+  color: #8a004f;
+  min-height: 90px;
+}
+
+/* Buttons */
+#buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff9acb, #ff69b4);
+  color: #5a0033;
+  box-shadow: 0 4px 12px rgba(255,105,180,0.4);
+}
+
+/* Floating elements */
+.card span {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Confetti */
+.confetti {
+  animation: fall 3.5s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(320px) rotate(360deg); opacity: 0; }
+}
+
+/* Slow hearts & petals */
+.float-up {
+  animation: floatUp 7s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-320px); opacity: 0; }
+}
+
+/* Extra phone polish */
+@media (max-width: 480px) {
+  .text { font-size: 20px; }
+  button { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <img id="img" src="pic1.png" alt="cat">
+
+  <div class="text" id="text">
+    Hey listen… I have something to tell you 🥺
+  </div>
+
+  <div id="buttons">
+    <button onclick="yes()">Yes 💗</button>
+    <button onclick="no()">No 😤</button>
+  </div>
+</div>
+
+<script>
+const img = document.getElementById("img");
+const text = document.getElementById("text");
+const buttons = document.getElementById("buttons");
+const card = document.getElementById("card");
+
+function yes() {
+  img.src = "pic3.png";
+  text.innerHTML = "heheee! 🤭💞<br>Click here for the surprise!";
+  buttons.innerHTML = `<button onclick="newYear()">Click 💝</button>`;
+}
+
+function no() {
+  img.src = "pic2.png";
+  text.innerText = "HOW DARE YOUU!! 😾💢";
+  buttons.innerHTML = `<button onclick="back()">Go back 🔙</button>`;
+}
+
+function back() {
+  img.src = "pic1.png";
+  text.innerText = "Hey listen… I have something to tell you 🥺";
+  buttons.innerHTML = `
+    <button onclick="yes()">Yes 💗</button>
+    <button onclick="no()">No 😤</button>
+  `;
+}
+
+/* STEP 1: New Year */
+function newYear() {
+  img.src = "pic4.png";
+  img.style.cursor = "pointer";
+  buttons.innerHTML = "";
+  typeText("💞😚Happyyy neeeewwwww yeeearrrrrr 🎉🎊✨💖");
+  confetti();
+
+  img.onclick = openGift;
+
+  const hint = document.createElement("div");
+  hint.className = "click-hint";
+  hint.innerText = "Click on the giftbox ";
+  text.after(hint);
+}
+
+/* STEP 2: Final */
+function openGift() {
+  img.onclick = null;
+  img.style.cursor = "default";
+  img.src = "pic5.png";
+  document.querySelector(".click-hint")?.remove();
+  typeText("For you myy kuchuupuchhu😚🥹💖🫂");
+  petalsAndHearts();
+}
+
+/* Typing effect */
+function typeText(message) {
+  text.innerHTML = "";
+  let i = 0;
+  const interval = setInterval(() => {
+    if (i < message.length) {
+      text.innerHTML += message[i];
+      i++;
+    } else {
+      clearInterval(interval);
+    }
+  }, 65);
+}
+
+/* Confetti */
+function confetti() {
+  const conf = ["🎉","✨","🎊","⭐"];
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement("span");
+    s.innerText = conf[Math.floor(Math.random() * conf.length)];
+    s.className = "confetti";
+    s.style.left = Math.random() * 90 + "%";
+    s.style.top = "0px";
+    s.style.animationDelay = Math.random() * 1.5 + "s";
+    card.appendChild(s);
+  }
+}
+
+/* Hearts + petals (slow) */
+function petalsAndHearts() {
+  const symbols = ["💖", "🌷"];
+  for (let i = 0; i < 25; i++) {
+    const s = document.createElement("span");
+    s.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+    s.className = "float-up";
+    s.style.left = Math.random() * 85 + "%";
+    s.style.bottom = "10px";
+    s.style.animationDelay = Math.random() * 3 + "s";
+    card.appendChild(s);
+  }
+}
+</script>
+
+</body>
+</html>
